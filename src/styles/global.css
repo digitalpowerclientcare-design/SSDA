@@ -110,6 +110,12 @@
 /* grid children may shrink below their content width (prevents mobile overflow from tables / long strings) */
 .grid > * { min-width: 0; }
 .prose-site table { display: block; max-width: 100%; overflow-x: auto; }
+/* Markdown tables in blog posts */
+.blog-post table { margin-top: 1.5em; border-collapse: collapse; font-size: .95rem; }
+.blog-post th, .blog-post td { border: 1px solid var(--line); padding: .6rem .8rem; text-align: left; vertical-align: top; }
+.blog-post th { font-weight: 600; color: var(--fg); }
+.blog-post ol { margin-top: 1em; padding-left: 1.4rem; list-style: decimal; }
+.blog-post ol li { margin-top: .5em; }
 
 /* prose for long English copy */
 .prose-site { max-width: 44rem; }

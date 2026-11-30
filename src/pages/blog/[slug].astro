@@ -1,0 +1,73 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { render } from 'astro:content';
+import { brand, pandit, ids, formatDate, editorialPolicyPath } from '@/data/business';
+import { buildGraph, organizationSchema, personSchema, breadcrumbSchema, abs } from '@/lib/schema';
+import { publishedPosts, postPath, isoDate, type Post } from '@/lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await publishedPosts();
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const d = post.data;
+const path = postPath(post);
+const published = isoDate(d.publishDate);
+const updated = d.updatedDate ? isoDate(d.updatedDate) : published;
+const reviewed = d.reviewedDate ? isoDate(d.reviewedDate) : null;
+
+const crumbs = [
+  { name: 'Home', url: '/' },
+  { name: 'Blog', url: '/blog/' },
+  { name: d.heading.split(':')[0], url: path },
+];
+
+const jsonLd = buildGraph(
+  organizationSchema(),
+  reviewed ? personSchema() : null,
+  {
+    '@type': 'BlogPosting',
+    '@id': abs(`${path}#article`),
+    headline: d.title,
+    description: d.description,
+    url: abs(path),
+    mainEntityOfPage: abs(path),
+    datePublished: published,
+    dateModified: updated,
+    author: { '@id': ids.organization },
+    publisher: { '@id': ids.organization },
+    ...(reviewed ? { reviewedBy: { '@id': ids.person } } : {}),
+    isPartOf: { '@id': abs('/blog/#blog') },
+    inLanguage: 'en-IN',
+  },
+  breadcrumbSchema(crumbs),
+);
+---
+<BaseLayout title={d.title} description={d.description} canonicalPath={path} jsonLd={jsonLd} author={brand.name}>
+  <PageHero eyebrow="Blog" title={d.heading} crumbs={crumbs}>
+    <p class="hero-in hero-in-5 mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.875rem] text-on-dark-muted">
+      <span>Written by our office</span>
+      {reviewed && (<><span aria-hidden="true">·</span><span>Reviewed by <a class="text-on-dark underline decoration-brass-500/50 underline-offset-4 hover:text-brass-300" href="/about/">{pandit.name}</a> on <time datetime={reviewed}>{formatDate(reviewed)}</time></span></>)}
+      <span aria-hidden="true">·</span>
+      <span>Published <time datetime={published}>{formatDate(published)}</time></span>
+      {updated !== published && (<><span aria-hidden="true">·</span><span>Updated <time datetime={updated}>{formatDate(updated)}</time></span></>)}
+      <span aria-hidden="true">·</span>
+      <a class="underline decoration-brass-500/50 underline-offset-4 hover:text-brass-300" href={editorialPolicyPath}>How we write</a>
+    </p>
+  </PageHero>
+
+  <section class="band-white section">
+    <div class="container-page">
+      <article class="prose-site blog-post">
+        <Content />
+      </article>
+      <p class="mt-12"><a class="link-arrow" href="/blog/">All posts <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

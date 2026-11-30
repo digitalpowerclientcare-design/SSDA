@@ -9,7 +9,7 @@
 // 4. A URL that is not in the file yet gets its date from git: the later of the last commit to the page's
 //    source file and the last commit to its entry in src/data/seo.ts. Uncommitted edits count as today.
 // The JSON file is committed on main with each deploy, so the dates carry over from build to build.
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -30,6 +30,12 @@ const manifest = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath
 function sourcesFor(path) {
   const direct = path === '/' ? 'src/pages/index.astro' : `src/pages${path}index.astro`;
   if (existsSync(join(repo, direct))) return [direct];
+  const post = path.match(/^\/blog\/([^/]+)\/$/);
+  if (post) {
+    const dir = 'src/content/blog';
+    const file = readdirSync(join(repo, dir)).find((f) => readFileSync(join(repo, dir, f), 'utf8').includes(`slug: ${post[1]}\n`));
+    return file ? [`${dir}/${file}`] : [];
+  }
   const m = path.match(/^\/services\/[^/]+\/$/);
   if (m) return ['src/pages/services/[slug].astro', 'src/data/serviceContent.ts'];
   return [];

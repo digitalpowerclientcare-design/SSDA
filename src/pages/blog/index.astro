@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import { brand, formatDate } from '@/data/business';
+import { buildGraph, organizationSchema, breadcrumbSchema, abs } from '@/lib/schema';
+import { publishedPosts, postPath, isoDate } from '@/lib/blog';
+
+const path = '/blog/';
+const posts = await publishedPosts();
+const crumbs = [{ name: 'Home', url: '/' }, { name: 'Blog', url: path }];
+const description = 'Dated notes from Sri Sai Durga Astrology Centre: muhurtham dates, festival months and what families in Hyderabad plan around them.';
+
+const jsonLd = buildGraph(
+  organizationSchema(),
+  {
+    '@type': 'Blog',
+    '@id': abs('/blog/#blog'),
+    url: abs(path),
+    name: `${brand.name} blog`,
+    description,
+    publisher: { '@id': abs('/#organization') },
+    isPartOf: { '@id': abs('/#website') },
+    inLanguage: 'en-IN',
+    blogPost: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: abs(postPath(p)), datePublished: isoDate(p.data.publishDate) })),
+  },
+  breadcrumbSchema(crumbs),
+);
+---
+<BaseLayout title={`Blog: Muhurtham Dates and Festival Months | ${brand.shortName}`} description={description} canonicalPath={path} jsonLd={jsonLd} author={brand.name}>
+  <PageHero
+    eyebrow="Blog"
+    title="Dates and seasons: notes from our office"
+    intro="Short, dated posts on the months ahead: when weddings and housewarmings pause, which dates open next, and what to send before you ask for a muhurtham. Longer guides that do not date are under Guides."
+    crumbs={crumbs}
+  />
+
+  <section class="band-white section">
+    <div class="container-page">
+      <ul class="grid gap-4 md:grid-cols-2">
+        {posts.map((p) => (
+          <li>
+            <a href={postPath(p)} class="card reveal flex h-full flex-col gap-3 no-underline">
+              <time class="eyebrow" datetime={isoDate(p.data.publishDate)}>{formatDate(isoDate(p.data.publishDate))}</time>
+              <h2 class="text-[1.5rem]">{p.data.heading}</h2>
+              <p class="text-[0.95rem]">{p.data.description}</p>
+              <span class="link-arrow mt-auto">Read the post <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-12"><a class="link-arrow" href="/guides/">Guides on kundli matching, Vastu and choosing an astrologer <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>
