@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// NOTE: `site` must match the final production domain exactly — it drives
+// NOTE: `site` must match the final production domain exactly; it drives
 // canonical URLs, sitemap.xml and every absolute JSON-LD @id value.
 export default defineConfig({
   site: 'https://srisaidurgaastrologer.com',
@@ -23,13 +23,14 @@ export default defineConfig({
     '/marriage-problem-solution-astrologer-in-hyderabad-delay-disputes-sri-sai-durga/': '/services/marriage-guidance/',
     '/love-relationship-guidance-in-hyderabad-love-problem-astrologer-sri-sai-durga-astrologer/': '/services/marriage-guidance/',
     '/contact-astrologer/': '/contact/',
+    // Old WordPress address that returned not found; Search Console still shows it.
+    '/career-astrology/': '/services/career-astrology/',
     '/hello-world/': '/',
     '/category/uncategorized/': '/',
   },
   integrations: [
     sitemap({
-      // Bump when site content materially changes; gives crawlers a real freshness signal.
-      lastmod: new Date('2026-11-12'),
+      // No lastmod here: scripts/sitemap-lastmod.mjs writes a true per-page date after the build.
       filter: (page) =>
         !page.includes('/privacy-policy/') &&
         !page.includes('/terms/') &&

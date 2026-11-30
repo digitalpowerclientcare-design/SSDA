@@ -4,8 +4,10 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/strip-html-comments.mjs && node scripts/index-redirect-stubs.mjs",
-    "preview": "astro preview"
+    "build": "astro build && node scripts/strip-html-comments.mjs && node scripts/index-redirect-stubs.mjs && node scripts/sitemap-lastmod.mjs",
+    "preview": "astro preview",
+    "deploy": "bash scripts/deploy.sh",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.2.1",

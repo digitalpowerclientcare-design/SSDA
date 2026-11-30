@@ -175,7 +175,7 @@ export const pageSeo: Record<string, PageSeo> = {
     keywords: ['staircase vastu', 'staircase as per vastu', 'clockwise', 'space under the staircase'],
   },
   '/telugu-hindi-kannada-astrologer-hyderabad/': {
-    title: 'Telugu, Hindi, Kannada Astrologer | Santosh Sharma Ji',
+    title: 'Telugu Astrologer in Hyderabad | Pandit Santosh Sharma Ji',
     description: 'Consult in Telugu, Hindi, Kannada or English: Pandit Santosh Sharma Ji, astrologer in Hyderabad, in person or online. Call or WhatsApp.',
     keywords: ['telugu astrologer in hyderabad', 'kannada astrologer', 'hindi astrologer', 'jathakam', 'jyothisham'],
   },
