@@ -41,7 +41,14 @@ cleanup() { git -C "$repo" worktree remove --force "$tmp" 2>/dev/null || true; r
 trap cleanup EXIT
 
 git worktree add -q "$tmp" gh-pages
-rsync -a --delete --exclude .git --exclude CNAME --exclude .nojekyll dist/ "$tmp"/
+# --checksum: compare by content. Without it rsync skips a file whose size and modification second match,
+# which left pages pointing at a deleted CSS file once (30 Nov 2026).
+rsync -a --checksum --delete --exclude .git --exclude CNAME --exclude .nojekyll dist/ "$tmp"/
+if ! diff -rq -x .git -x CNAME -x .nojekyll dist "$tmp" >/dev/null; then
+  echo "deploy: the gh-pages copy does not match dist/. Stopping, nothing committed:" >&2
+  diff -rq -x .git -x CNAME -x .nojekyll dist "$tmp" | head -20 >&2
+  exit 1
+fi
 git -C "$tmp" add -A
 if git -C "$tmp" diff --cached --quiet; then
   echo "deploy: the built site is the same as gh-pages; nothing to commit there."
