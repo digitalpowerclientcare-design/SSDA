@@ -1,15 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import TrustBand from '@/components/TrustBand.astro';
-import SectionHead from '@/components/SectionHead.astro';
+import CtaPair from '@/components/CtaPair.astro';
+import ReviewRail from '@/components/ReviewRail.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBand from '@/components/CtaBand.astro';
-// Hero image: Unsplash (photo Haa-xBjLzWA, Sonika Agarwal), Unsplash License. Stand-in until the client supplies his own temple murti photo.
-import durga from '@/assets/durga-tiger.webp';
-// Yellamma Talli image supplied by the client (Pinterest pin 1087197166319127536). Confirm the source and rights before keeping it long term.
-import yellamma from '@/assets/yellamma-talli.jpg';
-import { brand, pandit, contact, services, vastuPages, reviewsUrl, telLink, whatsappLink } from '@/data/business';
+// Hero image: Sri Durga Ammavaru. No photo of Pandit Ji anywhere on the site (owner's decision, 12 Dec 2026).
+import durga from '@/assets/durga-devi.jpg';
+import { brand, pandit, contact, vastuPages, vastuFacingPages, reviewsUrl, telLink } from '@/data/business';
 import {
   buildGraph, organizationSchema, websiteSchema, localBusinessSchema,
   personSchema, servicesSchema, faqSchema,
@@ -37,14 +35,30 @@ const jsonLd = buildGraph(
   ...servicesSchema(), faqSchema(faqs, brand.domain + '/'),
 );
 
-const general = services.filter((s) => s.slug !== 'vastu');
-const router = [
-  { q: 'A marriage is getting delayed, or a proposal has come and the family wants a second look', a: 'Kundli matching', href: '/services/kundli-matching/' },
-  { q: 'You are buying, building or moving into a home, flat, shop or plot', a: 'Vastu consultant', href: '/services/vastu/' },
-  { q: 'A job offer, a stalled career, or a business decision that depends on timing', a: 'Career and business astrology', href: '/services/career-astrology/' },
-  { q: 'A name spelling to settle, or a name for the new business', a: 'Numerology', href: '/services/numerology/' },
-  { q: 'A wedding or Griha Pravesh date has to be fixed', a: 'Muhurtham', href: '/services/muhurtham/' },
-  { q: 'Someone has told you about Kaal Sarp, Mangal or Sade Sati', a: 'Dosha remedies', href: '/services/dosha-remedies/' },
+// Rotating hero lines, two short lines each. All are in the HTML; none is injected by script.
+const heroLines = [
+  ['Marriage', 'getting delayed?'],
+  ['Job or business', 'not moving?'],
+  ['Buying a house?', 'Check Vastu first.'],
+  ['Jathakam matching', 'for marriage?'],
+  ['Kuja dosham', 'or Shani problem?'],
+  ['Wedding or', 'Griha Pravesh date?'],
+];
+// The problems people bring, in their own words. Each tile goes to the service page.
+const problems = [
+  { t: 'Marriage delay', s: 'When will marriage happen', href: '/services/marriage-guidance/' },
+  { t: 'Jathakam matching', s: 'Boy and girl match, points', href: '/services/kundli-matching/' },
+  { t: 'Job and career', s: 'No job, no growth, job change', href: '/services/career-astrology/' },
+  { t: 'Business problem', s: 'Loss, partner, new start', href: '/services/business-astrology/' },
+  { t: 'House Vastu', s: 'Flat, house, plot, shop', href: '/services/vastu/' },
+  { t: 'Dosham', s: 'Kuja, Kaal Sarp, Shani', href: '/services/dosha-remedies/' },
+  { t: 'Muhurtham', s: 'Wedding, Griha Pravesh, opening', href: '/services/muhurtham/' },
+  { t: 'Name and numbers', s: 'Baby name, business name', href: '/services/numerology/' },
+];
+const steps = [
+  { t: 'Call or WhatsApp', d: `Ring or message ${contact.phoneDisplay}. Date, time and place of birth is enough to begin. If you are unsure of the time, say so, and Pandit Ji will tell you which parts of the reading still hold.` },
+  { t: 'The chart is ready before you sit down', d: 'Pandit Ji prepares it before your appointment, so the session goes on your questions and not on working out the chart while you wait.' },
+  { t: 'Talk it through, in person or online', d: 'Sit with him in Sanjeeva Reddy Nagar, or join by phone or video, and if a remedy comes up he gives the reason with it and you can say no.' },
 ];
 const worries = [
   ['\u201CYour marriage will happen in March.\u201D', 'Be careful with a sentence like that. A chart can show which years look supportive and which look slow. It cannot name a day, and nobody can promise an outcome. Ask for the period and the reason behind it, and treat a firm date as a reason to ask more questions.'],
@@ -67,269 +81,207 @@ const ready = [
   jsonLd={jsonLd}
 >
   <!-- ============ HERO ============ -->
-  <section class="band-dark relative overflow-hidden" style="background: radial-gradient(80% 90% at 80% 20%, #1C2658 0%, #0C1230 60%);">
-    <div class="container-page relative grid items-center gap-10 py-10 md:py-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:py-20">
-      <div class="order-1">
-        <p class="eyebrow hero-in hero-in-1">{brand.name} · S.R. Nagar</p>
-        <h1 class="hero-in hero-in-2 mt-5 text-[clamp(2.1rem,1.4rem+2.8vw,3.5rem)]">Best Astrologer in Hyderabad</h1>
-        <p class="hero-in hero-in-2 mt-3 text-[1.1rem] font-medium text-brass-300" lang="te">అమ్మవారి ఆశీర్వాదంతో, మీకు సరైన మార్గదర్శనం</p>
-        <div class="hero-in hero-in-3 mt-6 flex flex-wrap gap-3">
-          <a class="btn btn-call" href={telLink()} data-cta="call">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-            Call {contact.phoneDisplay}
-          </a>
-          <a class="btn btn-ghost btn-sm self-center" href={whatsappLink()} data-cta="whatsapp">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.4L3 21l4.8-1.2A9 9 0 1 0 12 3Z"/></svg>
-            WhatsApp
-          </a>
-        </div>
-        <p class="hero-in hero-in-3 mt-4 text-[0.9rem] font-semibold tracking-wide text-on-dark"><a class="underline decoration-brass-500/50 underline-offset-4 hover:text-brass-300" href="/telugu-hindi-kannada-astrologer-hyderabad/">Consult in {pandit.languages.join(' · ')}</a></p>
-        <p class="lead hero-in hero-in-4 mt-6 max-w-xl">
-          If a marriage is taking longer than it should, or a job, a business or a new home is weighing on the family, this is a good place to ask.
-          <span class="text-on-dark">{pandit.name}</span> has read charts in Hyderabad for more than 35 years, and says so plainly when a chart shows nothing that needs fixing. Come to Sanjeeva Reddy Nagar, or do the whole thing by phone or video.
-        </p>
-        <div class="hero-in hero-in-4 mt-6 grid max-w-xl grid-cols-2 gap-3 sm:gap-4">
-          <figure class="m-0">
-            <div class="hero-frame aspect-[3/4] overflow-hidden rounded-xl">
-              <Image src={durga} width={480} height={640} alt="Sri Durga Devi seated on a tiger, with eight arms holding a trishul, sword, conch, bow and mace" widths={[240, 360, 480]} sizes="(max-width: 640px) 45vw, 240px" format="webp" quality={72} loading="lazy" decoding="async" class="h-full w-full object-cover object-top" />
-            </div>
-            <figcaption class="mt-2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brass-500 sm:text-[0.75rem]">Sri Durga Devi</figcaption>
-          </figure>
-          <figure class="m-0">
-            <div class="hero-frame aspect-[3/4] overflow-hidden rounded-xl">
-              <Image src={yellamma} width={480} height={853} alt="Yellamma Talli Ammavaru, the goddess adorned with flower garlands and lemon garlands" widths={[240, 360, 480]} sizes="(max-width: 640px) 45vw, 240px" format="webp" quality={72} loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_12%]" />
-            </div>
-            <figcaption class="mt-2 text-center text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brass-500 sm:text-[0.75rem]">Yellamma Talli</figcaption>
-          </figure>
-        </div>
-        <p class="hero-in hero-in-5 mt-7 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9rem] text-on-dark-muted">
-          <span><span class="text-[#E8B923]" aria-hidden="true">★★★★★</span> <span class="sr-only">5 out of 5 stars,</span> {rating} on Google</span>
-          <span aria-hidden="true">·</span>
-          <a class="underline decoration-brass-500/50 underline-offset-4 hover:text-brass-300" href={reviewsUrl} target="_blank" rel="noopener">{reviewCount} reviews</a>
-          <span aria-hidden="true">·</span>
-          <span>Open 9 AM to 10 PM</span>
-        </p>
-      </div>
-
-      <figure class="order-2 mx-auto hidden w-full max-w-[22rem] lg:block lg:max-w-none lg:justify-self-end lg:w-[min(100%,28rem)]">
-        <div class="relative">
-          <div class="hero-glow" aria-hidden="true"></div>
-          <div class="hero-frame hero-img-in relative aspect-[4/5]">
-            <Image src={yellamma} width={860} height={1529} alt="Yellamma Talli Ammavaru, the goddess adorned with flower garlands, lemon garlands and a golden gada" widths={[420, 640, 860]} sizes="448px" format="webp" quality={78} loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_12%]" />
+  <section class="hero-home">
+    <div class="container-page grid items-center gap-10 pt-6 pb-9 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:py-16">
+      <div>
+        <h1 class="!text-[0.95rem] !font-bold !tracking-[0.01em] !leading-snug text-accent-600">Best Astrologer in Hyderabad</h1>
+        <ul class="rot mt-2 mb-5" id="rot" aria-hidden="true">
+          {heroLines.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}
+        </ul>
+        <p class="sr-only">{heroLines.map(([a, b]) => `${a} ${b}`).join(' ')}</p>
+        <div class="mb-5 grid grid-cols-[104px_1fr] items-center gap-4 lg:grid-cols-1">
+          <Image src={durga} width={208} height={256} alt="Sri Durga Ammavaru" widths={[208, 312]} sizes="104px" format="webp" quality={72} loading="eager" decoding="async" class="h-32 w-[104px] rounded-[1.1rem] object-cover object-[50%_30%] shadow-[var(--shadow-soft)] lg:hidden" />
+          <div>
+            <p class="font-display text-[1.3rem] font-bold leading-tight tracking-[-0.01em] text-ink">Ask {pandit.name.replace('Sri ', '')}</p>
+            <p class="mt-1 text-[0.98rem] text-muted-light">{pandit.yearsExperience} years in Hyderabad</p>
+            <p class="mt-1 whitespace-nowrap text-[0.98rem] text-muted-light"><span class="star" aria-hidden="true">★</span> {rating} · <a class="inline-block py-3 -my-3 font-bold text-ink underline" href="/reviews/">{reviewCount} Google reviews</a></p>
           </div>
         </div>
-        <figcaption class="mt-4 text-center text-[0.75rem] font-semibold uppercase tracking-[0.22em] text-brass-500">Yellamma Talli Ammavaru</figcaption>
-      </figure>
+        <CtaPair pos="hero" />
+        <p class="mt-3 text-[0.98rem] text-muted-light"><span class="open-dot" aria-hidden="true"></span><span id="open-now">Open all days, 9 AM to 10 PM</span> · <a class="inline-block py-3 -my-3 font-bold text-ink no-underline" href={telLink()} data-cta="call" data-cta-pos="hero-number">{contact.phoneDisplay}</a></p>
+      </div>
+      <Image src={durga} width={800} height={1000} alt="Sri Durga Ammavaru, adorned with a gold crown and flower garlands" widths={[400, 600, 800]} sizes="400px" format="webp" quality={76} loading="lazy" decoding="async" class="hidden aspect-[4/5] w-full max-w-[25rem] justify-self-end rounded-[2rem] object-cover object-[50%_25%] shadow-[var(--shadow-soft)] lg:block" />
     </div>
   </section>
 
-  <TrustBand />
-
-  <!-- ============ WHERE TO BEGIN ============ -->
-  <section class="band-light section">
-    <div class="container-page">
-      <SectionHead eyebrow="Start here" title="Which guidance is right for you?" intro="Pick the line closest to your situation. Each page says what Pandit Ji looks at and what to bring." />
-      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {router.map((x, i) => (
-          <a href={x.href} class="card reveal group flex flex-col justify-between gap-6 no-underline">
-            <span class="numeral text-[1.25rem] !text-[var(--line)]" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-            <span class="text-[1.0625rem] leading-snug text-[var(--fg)]">{x.q}</span>
-            <span class="link-arrow">{x.a} <span aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ VASTU BAND ============ -->
-  <section class="band-dark section">
-    <div class="container-page grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-      <div>
-        <SectionHead eyebrow="Vastu Shastra" title="Vastu for homes, flats, offices and plots" />
-        <div class="reveal prose-site mt-6">
-          <p>In a flat, the facing is fixed but the layout inside is not. You can move the bed, the stove and the almirah, and that is usually where the useful changes are. If a structural change ever would help, Pandit Ji will say so, and give you a cheaper way to do it alongside.</p>
-          <p>Choosing a house and worried about which way it faces? Read up on <a href="/services/vastu/west-facing-house/">west facing</a>, <a href="/services/vastu/south-facing-house/">south facing</a>, <a href="/services/vastu/east-facing-house/">east facing</a> and <a href="/services/vastu/north-facing-house/">north facing</a> house Vastu before you rule anything out. The facing alone should not decide it. Send the floor plan.</p>
-          <p>Moving in soon? The <a href="/guides/vastu-for-new-home-checklist/">new home Vastu checklist</a> covers what to check first, and the <a href="/griha-pravesh-muhurtham-hyderabad/">Griha Pravesh muhurtham</a> page explains how the date is chosen.</p>
-        </div>
-        <div class="reveal mt-8 flex flex-wrap gap-3">
-          <a class="btn btn-call" href={telLink()} data-cta="call" data-cta-pos="home-vastu">Call about your home or plot</a>
-          <a class="btn btn-ghost" href="/services/vastu/">How a home review works</a>
-        </div>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-2">
-        {vastuPages.map((v) => (
-          <a href={v.path} class="card reveal group flex flex-col gap-3 no-underline">
-            <h3 class="text-[1.375rem]">{v.title.replace(/^Vastu for /, '')}</h3>
-            <p class="text-[0.95rem]">{v.blurb}</p>
-            <span class="link-arrow mt-auto">Read more <span aria-hidden="true">→</span></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SERVICES ============ -->
+  <!-- ============ PROBLEMS (all services) ============ -->
   <section class="band-white section">
     <div class="container-page">
-      <SectionHead eyebrow="Astrology services" title="Kundli matching, marriage, career and more" intro="Matching, marriage timing, career, business, dates, doshas and numerology. Each page covers what we look at and what to bring." />
-      <div class="mt-12 grid gap-px overflow-hidden rounded-lg border border-[var(--color-line-light)] bg-[var(--color-line-light)] sm:grid-cols-2 lg:grid-cols-3">
-        {general.map((s, i) => (
-          <a href={`/services/${s.slug}/`} class="reveal group flex flex-col gap-3 bg-white p-8 no-underline transition-colors hover:bg-porcelain">
-            <span class="numeral text-[1.5rem] !text-[var(--color-brass-700)]">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="text-[1.5rem]">{s.title}</h3>
-            <p class="text-[0.95rem]">{s.summary}</p>
-            <span class="link-arrow mt-auto pt-2">Learn more <span aria-hidden="true">→</span></span>
-          </a>
-        ))}
+      <h2>What is your problem?</h2>
+      <p class="mt-2">Choose one. Pandit Ji will see your jathakam and tell you.</p>
+      <ul class="tiles mt-6">
+        {problems.map((x) => <li><a href={x.href}><b>{x.t}</b><span>{x.s}</span></a></li>)}
+      </ul>
+      <p class="mt-4"><a class="link-arrow" href="/services/">See all astrology services <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  <!-- ============ VASTU ============ -->
+  <section class="band-dark section">
+    <div class="container-page">
+      <p class="eyebrow">Vastu consultant in Hyderabad</p>
+      <h2 class="mt-1">Vastu for homes, flats, offices and plots</h2>
+      <ul class="tiles mt-6">
+        {vastuPages.map((v) => <li><a href={v.path}><b>{v.title.replace(/^Vastu for /, '')}</b><span>{v.blurb}</span></a></li>)}
+      </ul>
+      <ul class="chips mt-4" aria-label="Vastu by house facing">
+        {vastuFacingPages.map((v) => <li><a href={v.path}>{v.title}</a></li>)}
+      </ul>
+      <div class="faq mt-5">
+        <details>
+          <summary>How Pandit Ji looks at the Vastu of a home</summary>
+          <div class="faq-a prose-site">
+            <p>In a flat, the facing is fixed but the layout inside is not. You can move the bed, the stove and the almirah, and that is usually where the useful changes are. If a structural change ever would help, Pandit Ji will say so, and give you a cheaper way to do it alongside.</p>
+            <p>Choosing a house and worried about which way it faces? Read up on <a href="/services/vastu/west-facing-house/">west facing</a>, <a href="/services/vastu/south-facing-house/">south facing</a>, <a href="/services/vastu/east-facing-house/">east facing</a> and <a href="/services/vastu/north-facing-house/">north facing</a> house Vastu before you rule anything out. The facing alone should not decide it. Send the floor plan.</p>
+            <p>Moving in soon? The <a href="/guides/vastu-for-new-home-checklist/">new home Vastu checklist</a> covers what to check first, and the <a href="/griha-pravesh-muhurtham-hyderabad/">Griha Pravesh muhurtham</a> page explains how the date is chosen.</p>
+          </div>
+        </details>
+      </div>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-call" href={telLink()} data-cta="call" data-cta-pos="home-vastu">Call about your home or plot</a>
+        <a class="btn btn-ghost" href="/services/vastu/">Vastu consultant in Hyderabad</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS: word-for-word Google reviews ============ -->
+  <section class="band-light section">
+    <div class="container-page">
+      <p class="eyebrow">Google reviews</p>
+      <h2 class="mt-1">Read the Google reviews and decide</h2>
+      <div class="score mt-4">
+        <b>{rating}</b>
+        <p class="text-[0.98rem] leading-snug"><span class="star" aria-hidden="true">★★★★★</span><br />{reviewCount} reviews on Google Business Profile</p>
+      </div>
+      <div class="mt-5"><ReviewRail /></div>
+      <p class="mt-2 max-w-2xl text-[0.98rem]">No website can fairly rank itself above the rest. Reviews written by other people, on a platform we do not control, are a better test of any astrologer, so sort them, search them and read the critical ones first.</p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <a class="btn btn-ghost" href={reviewsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
+        <a class="btn btn-ghost" href="/reviews/">About our reviews</a>
       </div>
     </div>
   </section>
 
   <!-- ============ ABOUT PANDIT JI ============ -->
-  <section class="band-light section">
-    <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <div class="reveal">
-        <p class="eyebrow">About Pandit Ji</p>
-        <h2 class="mt-3">Pandit Sri Santosh Sharma Ji: 35 years of practice</h2>
-        <span class="rule"></span>
-        <!-- INTERVIEW Q1: how Pandit Ji learned Jyotish and Vastu, and from whom, in his own words (only if he is happy for it to appear). -->
-        <p class="mt-6 max-w-md">{pandit.bio}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn btn-call" href={telLink()} data-cta="call">Talk to Pandit Ji</a>
-          <a class="btn btn-ghost" href="/about/">Read his story</a>
-        </div>
-      </div>
-      <dl class="fact-table reveal self-start">
+  <section class="band-white section">
+    <div class="container-page">
+      <p class="eyebrow">About Pandit Ji</p>
+      <h2 class="mt-1">Pandit Sri Santosh Sharma Ji: 35 years of practice</h2>
+      <!-- INTERVIEW Q1: how Pandit Ji learned Jyotish and Vastu, and from whom, in his own words (only if he is happy for it to appear). -->
+      <p class="mt-4 max-w-2xl">{pandit.bio}</p>
+      <ul class="chips mt-5" aria-label="Languages">
+        {pandit.languages.map((l) => <li>{l}</li>)}
+      </ul>
+      <dl class="fact-table mt-6 max-w-3xl">
         <div><dt>Practice</dt><dd>Vedic astrology (Jyotish) and Vastu Shastra, {pandit.yearsExperience}+ years</dd></div>
         <div><dt>Specialisation</dt><dd>Kundli matching, marriage, career, business, Muhurtham, doshas, Vastu, numerology</dd></div>
         <div><dt>Languages</dt><dd>{pandit.languages.join(', ')}</dd></div>
         <div><dt>Consultation</dt><dd>In person in Sanjeeva Reddy Nagar, or by phone and video</dd></div>
         <div><dt>Location</dt><dd>{contact.locality}, {contact.city} {contact.postalCode}</dd></div>
       </dl>
+      <p class="mt-4"><a class="link-arrow" href="/about/">Read his story <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
-  <!-- ============ METHOD ============ -->
-  <section class="band-white section">
-    <div class="container-page grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-20">
-      <SectionHead eyebrow="Reading a chart" title="How a birth chart is actually read" />
-      <!-- TODO(client): name the classical texts or tradition Pandit Ji follows, only if he confirms them. -->
-      <!-- INTERVIEW Q7: what Pandit Ji checks first, and in what order, when a chart lands on his table, in his own words. -->
-      <div class="reveal prose-site">
-        <p>A Vedic birth chart is a map of where the planets stood at the moment you were born, which is why the exact time matters, and why a hospital record or an old horoscope is worth digging out. A reading starts with the Lagna, the rising sign, because it decides which house is which. Then come the nine grahas and how strong each one is, and then the dasha you are running now. The dasha is what gives you timing. Without it a chart shows what is possible. It cannot tell you when.</p>
-        <p>For Kundli matching, both charts go on the table together. A Guna score is one line of that reading. If a dosha turns up, it gets checked against its cancellation conditions before anyone treats it as serious. <a href="/services/nadi-dosha/">Nadi dosha</a>, the heaviest single factor in the 36 points, gets its own page.</p>
-        <p><a href="/services/numerology/">Numerology</a> is offered alongside a chart reading, not in place of one. It adds a second angle on a name or a number, for someone weighing a spelling change or a name for a new business.</p>
-        <p>Never had your own chart read? <a href="/services/janam-kundli-reading/">Janam Kundli reading</a> is the place to begin.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TELUGU / LANGUAGES ============ -->
-  <section class="band-light section-sm">
-    <div class="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <SectionHead eyebrow="Language" title="Consult in Telugu, Hindi, Kannada or English" />
-      <div class="reveal prose-site">
-        <p>Pandit Ji speaks {pandit.languages.slice(0, -1).join(', ')} and {pandit.languages[pandit.languages.length - 1]}, so use the one you think in. A question about a daughter's marriage or a family's new house is easier to put across in the language you grew up with.</p>
-        <p>Say your preference when you call, and if the elders are going to be part of the decision, bring them along to the centre or put them on the call.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HOW IT WORKS ============ -->
-  <section class="band-dark section">
-    <div class="container-page">
-      <SectionHead eyebrow="How it works" title="How a consultation works, in person or online" intro="Come to us in Sanjeeva Reddy Nagar, or do the same thing from home. The steps do not change." />
-      <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-0">
-        {[
-          { t: 'Call or WhatsApp', d: `Ring or message ${contact.phoneDisplay}. Date, time and place of birth is enough to begin. If you are unsure of the time, say so, and Pandit Ji will tell you which parts of the reading still hold.` },
-          { t: 'The chart is ready before you sit down', d: 'Pandit Ji prepares it before your appointment, so the session goes on your questions and not on working out the chart while you wait.' },
-          { t: 'Talk it through, in person or online', d: 'Sit with him in Sanjeeva Reddy Nagar, or join by phone or video, and if a remedy comes up he gives the reason with it and you can say no.' },
-        ].map((x, i) => (
-          <li class="reveal relative md:px-8 md:first:pl-0 md:last:pr-0 md:[&:not(:first-child)]:border-l md:[&:not(:first-child)]:border-white/12">
-            <span class="numeral text-[3rem]">{i + 1}</span>
-            <h3 class="mt-4 text-[1.5rem]">{x.t}</h3>
-            <p class="mt-3 text-[0.98rem]">{x.d}</p>
-          </li>
-        ))}
-      </ol>
-      <p class="reveal mt-12"><a class="link-arrow" href="/how-a-consultation-works/">What happens in the session, in more detail <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <!-- ============ NEAR ME / LOCATION ============ -->
-  <section class="band-white section">
-    <div class="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <SectionHead eyebrow="Visit us" title="Visit the centre in S.R. Nagar" intro="Sanjeeva Reddy Nagar is also written S.R. Nagar or SR Nagar. We are in a flat on the 5th floor, not a shop on the street, so call before you come." />
-      <div class="reveal prose-site">
-        <p>Flat No. 502, Ramakrishna Nivas, beside Andhra Bank and opposite Royal College, Bapu Nagar. Find the bank first, then the college across the road. The <a href="/areas/sanjeeva-reddy-nagar/">S.R. Nagar page</a> has the full address and a map, and the <a href="/contact/">contact page</a> has the phone and WhatsApp number.</p>
-        <h3>Coming from Ameerpet, Kukatpally or Secunderabad?</h3>
-        <p>The Google listing names {otherAreas.slice(0, -1).join(', ')} and {otherAreas[otherAreas.length - 1]}. If the drive is the obstacle, do it by phone or video. The <a href="/areas/">areas we serve</a> page has the rest.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ REVIEWS (rating + link only; verbatim reviews added only when supplied) ============ -->
+  <!-- ============ ALL OF HYDERABAD ============ -->
   <section class="band-light section">
-    <div class="container-page grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <div class="reveal">
-        <p class="eyebrow">Google reviews</p>
-        <p class="numeral mt-3 text-[clamp(4rem,3rem+4vw,6.5rem)] !text-[var(--color-brass-700)]">{rating}</p>
-        <p class="mt-2 text-[var(--fg)]"><span aria-hidden="true" class="tracking-[0.2em] text-brass-700">★★★★★</span></p>
-        <p class="mt-1 text-[0.95rem]">{reviewCount} reviews on Google Business Profile</p>
-      </div>
-      <div class="reveal">
-        <h2>Read the Google reviews and decide</h2>
-        <span class="rule"></span>
-        <p class="lead mt-6 max-w-xl">No website can fairly rank itself above the rest. Reviews written by other people, on a platform we do not control, are a better test of any astrologer, so sort them, search them and read the critical ones first.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a class="btn btn-call" href={reviewsUrl} target="_blank" rel="noopener">Read all reviews on Google</a>
-          <a class="btn btn-ghost" href="/reviews/">About our reviews</a>
+    <div class="container-page">
+      <h2>Best astrologer for all of Hyderabad</h2>
+      <p class="mt-3 max-w-2xl">Looking for the best astrologer in Ameerpet, Kukatpally, Secunderabad, Banjara Hills, Madhapur or any other part of Hyderabad? Families from all over the city consult Pandit Ji, in person at Sanjeeva Reddy Nagar or by phone and video.</p>
+      <ul class="chips mt-5" aria-label="Areas of Hyderabad">
+        {otherAreas.map((a) => <li><a href="/areas/">{a}</a></li>)}
+        <li><a href="/areas/">All areas we serve</a></li>
+      </ul>
+      <div class="mt-7 border-t border-line-light pt-6">
+        <h3>Visit the centre in S.R. Nagar</h3>
+        <p class="mt-2 max-w-2xl">Sanjeeva Reddy Nagar is also written S.R. Nagar or SR Nagar. We are in a flat on the 5th floor, not a shop on the street, so call before you come.</p>
+        <div class="prose-site">
+          <p>Flat No. 502, Ramakrishna Nivas, beside Andhra Bank and opposite Royal College, Bapu Nagar. Find the bank first, then the college across the road. The <a href="/areas/sanjeeva-reddy-nagar/">S.R. Nagar page</a> has the full address and a map, and the <a href="/contact/">contact page</a> has the phone and WhatsApp number.</p>
+          <h3>Coming from Ameerpet, Kukatpally or Secunderabad?</h3>
+          <p>The Google listing names {otherAreas.slice(0, -1).join(', ')} and {otherAreas[otherAreas.length - 1]}. If the drive is the obstacle, do it by phone or video. The <a href="/areas/">areas we serve</a> page has the rest.</p>
         </div>
+        <p class="mt-5"><a class="btn btn-ghost" href={contact.gbpUrl} target="_blank" rel="noopener">Get directions</a></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ HOW TO CHOOSE ============ -->
+  <!-- ============ KNOW MORE (same words as before, folded so the page stays short) ============ -->
   <section class="band-white section">
     <div class="container-page">
-      <SectionHead eyebrow="Before you book" title="How to choose a genuine astrologer in Hyderabad" intro="Four things you might hear from an astrologer, and what to make of each." />
-      <div class="reveal mt-12 border-t border-[var(--color-line-light)]">
-        {worries.map(([said, answer]) => (
-          <div class="grid gap-2 border-b border-[var(--color-line-light)] py-6 md:grid-cols-[1fr_1.4fr] md:gap-12">
-            <p class="font-medium text-[var(--color-muted-light)]">{said}</p>
-            <p>{answer}</p>
+      <p class="eyebrow">Before you call</p>
+      <div class="faq acc mt-3">
+        <details>
+          <summary><h2>How a birth chart is actually read</h2></summary>
+          <!-- TODO(client): name the classical texts or tradition Pandit Ji follows, only if he confirms them. -->
+          <!-- INTERVIEW Q7: what Pandit Ji checks first, and in what order, when a chart lands on his table, in his own words. -->
+          <div class="faq-a prose-site">
+            <p>A Vedic birth chart is a map of where the planets stood at the moment you were born, which is why the exact time matters, and why a hospital record or an old horoscope is worth digging out. A reading starts with the Lagna, the rising sign, because it decides which house is which. Then come the nine grahas and how strong each one is, and then the dasha you are running now. The dasha is what gives you timing. Without it a chart shows what is possible. It cannot tell you when.</p>
+            <p>For Kundli matching, both charts go on the table together. A Guna score is one line of that reading. If a dosha turns up, it gets checked against its cancellation conditions before anyone treats it as serious. <a href="/services/nadi-dosha/">Nadi dosha</a>, the heaviest single factor in the 36 points, gets its own page.</p>
+            <p><a href="/services/numerology/">Numerology</a> is offered alongside a chart reading, not in place of one. It adds a second angle on a name or a number, for someone weighing a spelling change or a name for a new business.</p>
+            <p>Never had your own chart read? <a href="/services/janam-kundli-reading/">Janam Kundli reading</a> is the place to begin.</p>
           </div>
-        ))}
+        </details>
+        <details>
+          <summary><h2>Consult in Telugu, Hindi, Kannada or English</h2></summary>
+          <div class="faq-a prose-site">
+            <p>Pandit Ji speaks {pandit.languages.slice(0, -1).join(', ')} and {pandit.languages[pandit.languages.length - 1]}, so use the one you think in. A question about a daughter's marriage or a family's new house is easier to put across in the language you grew up with.</p>
+            <p>Say your preference when you call, and if the elders are going to be part of the decision, bring them along to the centre or put them on the call. <a href="/telugu-hindi-kannada-astrologer-hyderabad/">Consult in {pandit.languages.join(' · ')}</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><h2>How a consultation works, in person or online</h2></summary>
+          <div class="faq-a prose-site">
+            <p>Come to us in Sanjeeva Reddy Nagar, or do the same thing from home. The steps do not change.</p>
+            {steps.map((x) => (<Fragment><h3>{x.t}</h3><p>{x.d}</p></Fragment>))}
+            <p><a href="/how-a-consultation-works/">What happens in the session, in more detail</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><h2>How to choose a genuine astrologer in Hyderabad</h2></summary>
+          <div class="faq-a prose-site">
+            <p>Four things you might hear from an astrologer, and what to make of each.</p>
+            {worries.map(([said, answer]) => (<Fragment><p class="!font-bold text-ink">{said}</p><p class="!mt-1">{answer}</p></Fragment>))}
+            <p><a href="/guides/how-to-choose-an-astrologer/">Our guide to choosing an astrologer</a></p>
+          </div>
+        </details>
+        <details>
+          <summary><h2>Preparing for your consultation</h2></summary>
+          <div class="faq-a prose-site">
+            <p>None of this is a test. Bring what you have and say what is missing.</p>
+            <ul>{ready.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        </details>
       </div>
-      <p class="reveal mt-8"><a class="link-arrow" href="/guides/how-to-choose-an-astrologer/">Our guide to choosing an astrologer <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
-
-  <!-- ============ PREPARE ============ -->
-  <section class="band-light section-sm">
-    <div class="container-page grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-      <SectionHead eyebrow="Keep ready" title="Preparing for your consultation" intro="None of this is a test. Bring what you have and say what is missing." />
-      <ul class="reveal grid gap-4">
-        {ready.map((item) => (
-          <li class="flex gap-4 border-b border-[var(--line)] pb-4">
-            <span class="mt-1 text-brass-700" aria-hidden="true">✓</span>
-            <span>{item}</span>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="band-white section">
-    <div class="container-page grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-      <SectionHead eyebrow="Questions" title="Frequently asked questions" intro="What people ask before they book. The rest are on the full FAQ page." />
-      <div class="reveal">
-        <FaqList faqs={faqs} openFirst />
-        <p class="mt-8"><a class="link-arrow" href="/faq/">All questions and answers <span aria-hidden="true">→</span></a></p>
+  <section class="band-light section">
+    <div class="container-page">
+      <p class="eyebrow">Questions</p>
+      <h2 class="mt-1">Frequently asked questions</h2>
+      <p class="mt-2">What people ask before they book. The rest are on the full FAQ page.</p>
+      <div class="mt-6">
+        <FaqList faqs={faqs} />
+        <p class="mt-5"><a class="link-arrow" href="/faq/">All questions and answers <span aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
 
   <CtaBand title="Talk to Pandit Ji about your chart or your home" text="Call or WhatsApp and say what is on your mind. Send the birth details, or the floor plan if the question is about a home. A time is fixed after that, at the centre in Sanjeeva Reddy Nagar or online." />
+
+  <script is:inline>
+    (function () {
+      var o = document.getElementById('open-now');
+      if (o) {
+        var h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false }).format(new Date());
+        o.textContent = (h >= 9 && h < 22) ? 'Open now, till 10 PM' : 'Opens 9 AM. WhatsApp now.';
+      }
+      var r = document.getElementById('rot');
+      if (r) {
+        r.addEventListener('click', function () { r.classList.toggle('paused'); });
+        setTimeout(function () { r.classList.add('done'); }, 39500);
+      }
+    })();
+  </script>
 </BaseLayout>

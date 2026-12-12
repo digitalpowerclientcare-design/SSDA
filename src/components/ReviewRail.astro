@@ -1,0 +1,14 @@
+---
+import { googleReviews } from '@/data/reviews';
+import { reviewsUrl } from '@/data/business';
+interface Props { limit?: number }
+const { limit = googleReviews.length } = Astro.props;
+---
+<ul class="rail" tabindex="0" aria-label="Google reviews, swipe to read more">
+  {googleReviews.slice(0, limit).map((r) => (
+    <li>
+      <blockquote>{r.text}</blockquote>
+      <p class="by"><b>{r.name}</b><a class="inline-block py-3 -my-3 underline" href={reviewsUrl} target="_blank" rel="noopener">Google review</a>, {r.when}</p>
+    </li>
+  ))}
+</ul>

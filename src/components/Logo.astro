@@ -5,6 +5,6 @@ const { size = 'md' } = Astro.props;
 const h = size === 'lg' ? 96 : 68;
 const w = Math.round(h * (292 / 132));
 ---
-<span class:list={['logo-wrap inline-flex items-center rounded-md bg-porcelain px-2.5 py-1 ring-1 ring-brass-500/40', size === 'lg' && 'logo-wrap-lg']}>
+<span class:list={['logo-wrap inline-flex items-center', size === 'lg' && 'logo-wrap-lg']}>
   <img class="logo-img" src="/images/logo-trim.png" alt="Sri Sai Durga Astrology Centre" width={w} height={h} />
 </span>

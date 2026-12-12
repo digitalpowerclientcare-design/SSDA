@@ -1,17 +1,14 @@
 ---
-import { contact, telLink, whatsappLink } from '@/data/business';
+import { contact } from '@/data/business';
+import CtaPair from '@/components/CtaPair.astro';
 interface Props { title?: string; text?: string }
 const { title = 'Speak to Pandit Ji', text = 'Call and speak to Pandit Ji himself. Share your birth details and what is on your mind, and a consultation time is arranged, in person at Sanjeeva Reddy Nagar or online.' } = Astro.props;
 ---
-<section class="band-dark relative overflow-hidden border-t border-brass-500/30">
-  <div class="hero-glow opacity-60" aria-hidden="true"></div>
-  <div class="container-page relative py-20 text-center md:py-28">
-    <h2 class="reveal mx-auto max-w-2xl">{title}</h2>
-    <p class="reveal lead mx-auto mt-5 max-w-xl">{text}</p>
-    <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
-      <a class="btn btn-call" href={telLink()} data-cta="call">Call {contact.phoneDisplay}</a>
-      <a class="btn btn-ghost btn-sm self-center" href={whatsappLink()} data-cta="whatsapp">WhatsApp</a>
-    </div>
-    <p class="reveal mt-8 text-[0.9rem] text-on-dark-muted">{contact.locality}, {contact.city} · {contact.hoursDisplay}</p>
+<section class="band-dark">
+  <div class="container-page py-14 md:py-20">
+    <h2 class="reveal max-w-2xl">{title}</h2>
+    <p class="reveal lead mt-4 max-w-xl">{text}</p>
+    <div class="reveal mt-7"><CtaPair pos="cta-band" showNumber /></div>
+    <p class="reveal mt-2 text-[0.95rem] text-muted-light">{contact.locality}, {contact.city}</p>
   </div>
 </section>

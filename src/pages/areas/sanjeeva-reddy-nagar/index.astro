@@ -67,7 +67,7 @@ const jsonLd = buildGraph(
           </div>
           <div><dt>Landmark</dt><dd>{contact.landmark}</dd></div>
           <div><dt>Hours</dt><dd>{contact.hoursDisplay}</dd></div>
-          <div><dt>Phone and WhatsApp</dt><dd><a class="underline decoration-brass-700 underline-offset-4" href={telLink()}>{contact.phoneDisplay}</a></dd></div>
+          <div><dt>Phone and WhatsApp</dt><dd><a class="inline-block py-3 -my-3 underline decoration-brass-700 underline-offset-4" href={telLink()}>{contact.phoneDisplay}</a></dd></div>
           <div><dt>Consultant</dt><dd>{pandit.name}</dd></div>
           <div><dt>Languages</dt><dd>{pandit.languages.join(', ')}</dd></div>
         </dl>

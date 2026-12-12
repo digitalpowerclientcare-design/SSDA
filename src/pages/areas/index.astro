@@ -60,7 +60,7 @@ const jsonLd = buildGraph(
           <div><dt>Address</dt><dd>{contact.addressLine}, {contact.locality}, {contact.city}, {contact.state} {contact.postalCode}</dd></div>
           <div><dt>Landmark</dt><dd>{contact.landmark}</dd></div>
           <div><dt>Hours</dt><dd>{contact.hoursDisplay}</dd></div>
-          <div><dt>Phone</dt><dd><a class="underline decoration-brass-700 underline-offset-4" href={telLink()}>{contact.phoneDisplay}</a></dd></div>
+          <div><dt>Phone</dt><dd><a class="inline-block py-3 -my-3 underline decoration-brass-700 underline-offset-4" href={telLink()}>{contact.phoneDisplay}</a></dd></div>
           <div><dt>On the map</dt><dd><a class="link-arrow" href={contact.gbpUrl} target="_blank" rel="noopener">Open the Google Business Profile <span aria-hidden="true">→</span></a></dd></div>
         </dl>
         <p class="reveal mt-8"><a class="link-arrow" href="/areas/sanjeeva-reddy-nagar/">Astrologer in Sanjeeva Reddy Nagar: full details <span aria-hidden="true">→</span></a></p>
@@ -81,9 +81,10 @@ const jsonLd = buildGraph(
         <h3 class="mt-7 text-[1.25rem]">Astrologer and Vastu consultant near Ameerpet, Kukatpally and Banjara Hills</h3>
         <ul class="mt-5 flex flex-wrap gap-2.5">
           {contact.areasServed.map((a) => (
-            <li class="rounded-full border border-white/20 px-4 py-2 text-[0.9rem] text-on-dark">{a}</li>
+            <li class="rounded-full bg-white px-4 py-2 text-[0.95rem] font-semibold text-on-dark">{a}</li>
           ))}
         </ul>
+        <p class="mt-7">People look for the best astrologer in Ameerpet, the best astrologer in Kukatpally, the best astrologer in Secunderabad, or the best astrologer in Banjara Hills and Madhapur. Whichever area you search from, it is the same Pandit Ji, at the S.R. Nagar centre or on phone and video, and the same Vastu consultant for your home, flat or plot.</p>
         <p class="mt-7">Search for an astrologer in Hyd, Hyderabad or Secunderabad and you land on the same flat in S.R. Nagar. If your own neighbourhood is missing from the list, that changes nothing, because online consultations cover the rest of the city and beyond.</p>
       </div>
     </div>

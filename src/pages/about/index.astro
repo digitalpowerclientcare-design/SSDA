@@ -64,8 +64,8 @@ const method = [
           <p class="mt-2 text-[0.95rem] uppercase tracking-[0.14em] text-on-dark-muted">Years of practice</p>
           <p class="mt-8 text-[1rem]">{contact.locality}, {contact.city}, {contact.state}</p>
           <p class="mt-1 text-[0.95rem] text-on-dark-muted">{pandit.languages.join(' · ')}</p>
-          <p class="mt-6 border-t border-white/12 pt-5 text-[0.95rem]">
-            <span class="text-[#E8B923]" aria-hidden="true">★★★★★</span>
+          <p class="mt-6 border-t border-line-light pt-5 text-[0.95rem]">
+            <span class="text-star" aria-hidden="true">★★★★★</span>
             <span class="sr-only">5 out of 5 stars,</span>
             {brand.reviews.rating.toFixed(1)} on Google ·
             <a class="underline decoration-brass-500/50 underline-offset-4 hover:text-brass-300" href={reviewsUrl} target="_blank" rel="noopener">{reviewCount} reviews</a>
