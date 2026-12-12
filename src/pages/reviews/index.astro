@@ -4,6 +4,7 @@ import PageHero from '@/components/PageHero.astro';
 import SectionHead from '@/components/SectionHead.astro';
 import FaqList from '@/components/FaqList.astro';
 import CtaBand from '@/components/CtaBand.astro';
+import ReviewRail from '@/components/ReviewRail.astro';
 import { brand, ids, reviewsUrl } from '@/data/business';
 import { buildGraph, organizationSchema, localBusinessSchema, faqSchema, breadcrumbSchema, abs } from '@/lib/schema';
 
@@ -13,7 +14,7 @@ const rating = brand.reviews.rating.toFixed(1);
 
 const faqs = [
   { question: 'Where can I read the Google reviews of the astrologer?', answer: `All of them sit on our Google Business Profile, with the rating and all ${reviewCount} reviews open to anyone, so you can read them in full by following the link on this page.` },
-  { question: 'Can you edit or remove the reviews?', answer: 'We cannot change what a reviewer wrote, because reviews are written and published by customers on Google and they appear in their authors\' own words. That is why this site links to them and does not reprint a hand-picked few.' },
+  { question: 'Can you edit or remove the reviews?', answer: 'We cannot change what a reviewer wrote, because reviews are written and published by customers on Google and they appear in their authors\' own words. That is why this site links to them, and the few it shows are copied word for word.' },
   { question: 'Can I leave a review for Pandit Ji?', answer: 'Yes. Open the Google link on this page, sign in with your Google account, choose a star rating and describe your own experience in your own words, ideally soon after your session while the details are fresh.' },
   { question: 'Does a good review mean I will get the same result?', answer: 'No. A review describes one person\'s experience of one chart, and yours is a different chart, so no outcome is promised.' },
 ];
@@ -58,9 +59,9 @@ const steps = [
         <h2>What {reviewCount} Google reviews say about the astrologer in Hyderabad</h2>
         <span class="rule"></span>
         <div class="prose-site mt-6">
-          <p class="lead">We will not summarise them for you. When you search for the <a href="/">astrologer in Hyderabad</a>, a few quotes picked by the business itself tell you very little, while the full set tells you a good deal more.</p>
-          <h3>Why this page does not reprint reviews</h3>
-          <p>Reprinting a handful would mean choosing them. On Google you can sort the reviews, search them and read the critical ones as easily as the kind ones.</p>
+          <p class="lead">We will not summarise them for you. When you search for the <a href="/">astrologer in Hyderabad</a>, a few quotes shown by the business itself tell you very little, while the full set tells you a good deal more.</p>
+          <h3>Why this page shows only a few reviews</h3>
+          <p>The four below are copied word for word from Google. Showing a handful still means choosing them, so do not stop here. On Google you can sort the reviews, search them and read the critical ones as easily as the kind ones.</p>
         </div>
         <div class="mt-8 flex flex-wrap gap-3">
           <a class="btn btn-call" href={reviewsUrl} target="_blank" rel="noopener">Read and write reviews on Google</a>
@@ -70,8 +71,15 @@ const steps = [
     </div>
   </section>
 
-  <!-- TODO(client): paste 6-9 verbatim Google reviews here (first name + last initial exactly as on Google).
-       Render them as a card grid in a band-white section between the rating band and the policy band. Never paraphrase, shorten or invent. -->
+  <!-- ============ REVIEWS, WORD FOR WORD (first name + last initial, each linked to Google; no Review schema) ============ -->
+  <section class="band-light section">
+    <div class="container-page">
+      <p class="eyebrow">In their own words</p>
+      <h2 class="mt-1">Four Google reviews, word for word</h2>
+      <div class="mt-5"><ReviewRail /></div>
+      <p class="mt-3"><a class="link-arrow" href={reviewsUrl} target="_blank" rel="noopener">Read all the reviews on Google <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
 
   <!-- ============ POLICY ============ -->
   <section class="band-white section">
@@ -81,7 +89,7 @@ const steps = [
         {[
           { t: 'Written by customers', d: 'Reviewers write and publish on Google. We cannot change their wording.' },
           { t: 'Open to anyone', d: 'You can read the full set without contacting us, so you do not have to rely on this website alone.' },
-          { t: 'Not picked by us', d: 'We do not choose which reviews are shown, and we do not reprint a favourable few.' },
+          { t: 'Word for word', d: 'The few reviews shown on this site are copied exactly as written on Google, and each one links to the full set.' },
         ].map((x) => (
           <div class="card card-static reveal">
             <h3>{x.t}</h3>
