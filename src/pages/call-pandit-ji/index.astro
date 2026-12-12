@@ -15,12 +15,12 @@ const reviewCount = brand.reviews.count.toLocaleString('en-IN');
 const phoneIcon = 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2';
 
 const topics = [
-  { t: 'Marriage getting delayed', te: 'పెళ్లి ఆలస్యం', d: 'Which years the jathakam favours, and why it has taken this long.' },
-  { t: 'Jathakam matching', te: 'జాతక పొంతన', d: 'Both charts read together before the families decide.' },
-  { t: 'Kuja dosham doubts', te: 'కుజ దోషం', d: 'Whether it is really there, and whether it is cancelled.' },
-  { t: 'Job and business', te: 'ఉద్యోగం, వ్యాపారం', d: 'When to move, when to wait, and what the chart supports.' },
-  { t: 'Family matters', te: 'కుటుంబ విషయాలు', d: 'A calm reading when the house cannot agree.' },
-  { t: 'Vastu and muhurtham', te: 'వాస్తు, ముహూర్తం', d: 'A flat you are about to buy, or a date you need to fix.' },
+  { t: 'Marriage getting delayed', d: 'Which years the jathakam favours, and why it has taken this long.' },
+  { t: 'Jathakam matching', d: 'Both charts read together before the families decide.' },
+  { t: 'Kuja dosham doubts', d: 'Whether it is really there, and whether it is cancelled.' },
+  { t: 'Job and business', d: 'When to move, when to wait, and what the chart supports.' },
+  { t: 'Family matters', d: 'A calm reading when the house cannot agree.' },
+  { t: 'Vastu and muhurtham', d: 'A flat you are about to buy, or a date you need to fix.' },
 ];
 const steps = [
   { t: 'You call', d: 'Pandit Ji picks up the phone himself. There is no call centre and no app.' },
@@ -36,13 +36,12 @@ const steps = [
   callOnly
 >
   <!-- HERO: one screen, one action -->
-  <section class="band-dark relative overflow-hidden" style="background: radial-gradient(90% 80% at 50% 0%, #1C2658 0%, #0C1230 62%);">
+  <section class="page-hero relative overflow-hidden">
     <div class="container-page relative grid items-center gap-10 py-9 md:py-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
       <div class="text-center lg:text-left">
         <p class="eyebrow">{brand.name} · {contact.locality}</p>
         <h1 class="mt-4 text-[clamp(2rem,1.5rem+2.6vw,3.4rem)]">Astrologer in Hyderabad: speak to Pandit Ji today</h1>
         <p class="mt-3 text-[1.12rem] text-on-dark">He answers the phone himself.</p>
-        <p class="mt-3 text-[1.15rem] font-medium text-brass-300" lang="te">పండిట్ గారితో నేరుగా మాట్లాడండి</p>
 
         <p class="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.98rem] text-on-dark lg:justify-start">
           <span><span class="text-star" aria-hidden="true">★★★★★</span> <span class="sr-only">5 out of 5 stars,</span> <strong>{rating}</strong> on Google</span>
@@ -85,7 +84,6 @@ const steps = [
           <a class="topic-tile" href={telLink()} data-cta="call" data-cta-pos={`topic-${x.t.toLowerCase().replace(/[^a-z]+/g, '-')}`}>
             <span class="min-w-0">
               <span class="block text-[1.08rem] font-semibold text-ink">{x.t}</span>
-              <span class="mt-0.5 block text-[0.9rem] text-brass-700" lang="te">{x.te}</span>
               <span class="mt-1.5 block text-[0.93rem] text-body-light">{x.d}</span>
             </span>
             <span class="topic-call" aria-hidden="true">
@@ -148,11 +146,11 @@ const steps = [
 <style>
   .call-hero { min-height: 4.5rem; padding: .6rem 2rem; border-radius: 1rem; gap: 1rem; }
   .call-hero svg { width: 1.7rem; height: 1.7rem; }
-  .call-fact { display: flex; flex-direction: column; padding: .7rem .9rem; border: 1px solid rgb(255 255 255 / .12); border-radius: .6rem; background: rgb(255 255 255 / .03); }
+  .call-fact { display: flex; flex-direction: column; padding: .7rem .9rem; border-radius: 1rem; background: #fff; box-shadow: var(--shadow-soft); }
   .call-fact strong { color: var(--color-on-dark); font-weight: 600; }
   @media (max-width: 639px) { .call-fact { flex-direction: row; gap: .4rem; align-items: baseline; } }
   .topic-tile { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 1.15rem; background: #fff; border: 1px solid var(--color-line-light); border-radius: .75rem; transition: border-color .3s ease, transform .4s var(--ease-out-soft); }
   .topic-tile:hover { border-color: var(--color-brass-500); transform: translateY(-2px); }
-  .topic-call { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--color-indigo-900); color: #fff; }
+  .topic-call { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--color-accent-600); color: #fff; }
   .topic-call svg { width: 1.15rem; height: 1.15rem; }
 </style>
