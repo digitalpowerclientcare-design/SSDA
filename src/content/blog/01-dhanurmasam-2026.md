@@ -1,7 +1,7 @@
 ---
 title: "Dhanurmasam 2026: What Families Pause, How to Plan January"
 description: "Dhanurmasam runs 16 Dec 2026 to 14 Jan 2027. What Telugu families usually pause, what you can still get ready, and dates after Sankranti."
-publishDate: 2026-11-30
+publishDate: 2026-12-12
 slug: dhanurmasam-2026-what-to-pause-and-plan
 draft: false
 heading: "Dhanurmasam 2026: what families pause, and how to use the month to plan January"

@@ -1,7 +1,7 @@
 ---
 title: "AI Astrology and Kundli Apps: What They Get Right in 2026"
 description: "Asking ChatGPT or a kundli app about your jathakam? What AI gets right, where it slips, and how to use it before you see an astrologer."
-publishDate: 2026-11-30
+publishDate: 2026-12-12
 slug: ai-astrology-chatgpt-kundli-apps
 draft: false
 heading: "AI astrology, ChatGPT and kundli apps: what they get right, and what to check"
