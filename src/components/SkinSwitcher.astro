@@ -1,0 +1,27 @@
+---
+// TEMPORARY (13 Dec 2026): lets the client compare the four colour options on the live site.
+// The buttons appear only after the site is opened once with ?skin=a (or b, c, d) in the address,
+// so ordinary visitors and ad traffic never see them. Remove this file when one option is chosen.
+---
+<div id="skinbar" role="group" aria-label="Colour option" hidden>
+  <button type="button" data-skin="a" aria-label="Colour option A">A</button>
+  <button type="button" data-skin="b" aria-label="Colour option B">B</button>
+  <button type="button" data-skin="c" aria-label="Colour option C">C</button>
+  <button type="button" data-skin="d" aria-label="Colour option D">D</button>
+</div>
+<script is:inline>
+(function () {
+  var bar = document.getElementById('skinbar'), cur = null;
+  try { cur = localStorage.getItem('skin'); } catch (e) {}
+  if (!bar || !cur) return;
+  bar.hidden = false;
+  function mark() { [].forEach.call(bar.children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.skin === cur)); }); }
+  mark();
+  bar.addEventListener('click', function (e) {
+    var k = e.target && e.target.dataset && e.target.dataset.skin; if (!k) return;
+    cur = k; try { localStorage.setItem('skin', k); } catch (err) {}
+    if (window.__applySkin) window.__applySkin(k);
+    mark();
+  });
+})();
+</script>

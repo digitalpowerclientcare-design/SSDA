@@ -3,6 +3,7 @@ import '@/styles/global.css';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import StickyMobileCTA from '@/components/StickyMobileCTA.astro';
+import SkinSwitcher from '@/components/SkinSwitcher.astro';
 import { brand, pandit, abs, contentDates } from '@/data/business';
 import { buildGraph, webPageSchema } from '@/lib/schema';
 import { pageSeo } from '@/data/seo';
@@ -83,6 +84,23 @@ const clarityId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
 
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
 
+    <!-- TEMPORARY colour options (13 Dec 2026): A is the default; ?skin=b|c|d picks another and remembers it. Remove with SkinSwitcher. -->
+    <script is:inline>
+      (function () {
+        window.__applySkin = function (k) {
+          var d = document.documentElement;
+          if (k === 'b' || k === 'c' || k === 'd') d.setAttribute('data-skin', k); else d.removeAttribute('data-skin');
+          if (k === 'd' && !document.getElementById('skin-font')) { var l = document.createElement('link'); l.id = 'skin-font'; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Marcellus&display=swap'; document.head.appendChild(l); }
+        };
+        try {
+          var q = new URLSearchParams(location.search).get('skin');
+          if (q && /^[abcd]$/.test(q)) localStorage.setItem('skin', q);
+          var s = localStorage.getItem('skin');
+          if (s) window.__applySkin(s);
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- scroll-reveal fallback: only browsers without native scroll-driven animations -->
     <script is:inline>
       if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) document.documentElement.classList.add('io-reveal');
@@ -113,6 +131,7 @@ const clarityId = import.meta.env.PUBLIC_CLARITY_PROJECT_ID;
     </main>
     <Footer callOnly={callOnly} />
     <StickyMobileCTA callOnly={callOnly} />
+    <SkinSwitcher />
     <script src="/scripts/conversions.js" is:inline></script>
     <script src="/scripts/motion.js" is:inline></script>
   </body>
